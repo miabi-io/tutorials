@@ -1,0 +1,16 @@
+apiVersion: miabi.io/v1
+kind: Application
+metadata:
+  name: seal-web
+spec:
+  image: miabi/guestbook
+  tag: "3.4.0"
+  externalLabel: seal-web
+  resources:
+    cpu: "0.3"
+    memory: 256Mi
+  ports:
+    - container: 8080
+      externalAccess: true
+  env:
+    ADMIN_TOKEN: "{{ .secrets.seal-admin-token }}"
