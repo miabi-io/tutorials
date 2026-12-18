@@ -1,0 +1,30 @@
+---
+apiVersion: miabi.io/v1
+kind: Volume
+metadata:
+    name: gitops-data
+    labels:
+        miabi.io/managed-by: user
+spec:
+    size: 100Mi
+    storageClass: default
+---
+apiVersion: miabi.io/v1
+kind: Application
+metadata:
+    name: gitops-web
+spec:
+    image: miabi/guestbook
+    tag: 3.3.0
+    ports:
+        - container: 8080
+          protocol: tcp
+          scheme: http
+          externalAccess: true
+    mounts:
+        - volume: gitops-data
+          path: /data
+    resources:
+        memory: 256Mi
+        cpu: "0.3"
+    externalLabel: gitops-web-ul52q564
