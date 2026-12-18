@@ -5,6 +5,9 @@ metadata:
 spec:
   image: miabi/guestbook
   tag: "3.4.0"
+  deployment:
+    runtime: service
+    replicas: 3
   ports:
     - container: 8080
   resources:
