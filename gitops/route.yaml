@@ -1,0 +1,8 @@
+apiVersion: miabi.io/v1
+kind: Route
+metadata:
+  name: gitops-web
+spec:
+  hosts: [gitops.demo.miabi.dev]
+  app: gitops-web
+  port: 8080
