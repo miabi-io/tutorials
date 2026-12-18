@@ -4,4 +4,4 @@ kind: Volume
 metadata:
   name: seal-data
 spec:
-  size: 1Gi
+  size: 100Mi
