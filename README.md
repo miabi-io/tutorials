@@ -7,3 +7,4 @@ Every value in this repository is a throwaway demo value.
 |---|---|---|
 | [`sealed-secrets`](sealed-secrets) | Sealed secrets: commit your secrets to Git | [Sealed secrets](https://docs.miabi.io/docs/secrets/sealed-secrets) |
 | [`gitops`](gitops) | GitOps: your workspace as code | [GitOps](https://docs.miabi.io/docs/cicd/gitops) |
+| [`kubernetes`](kubernetes) | From Kubernetes to Miabi | [Migrating from Kubernetes](https://docs.miabi.io/docs/getting-started/migrating-from-kubernetes) |

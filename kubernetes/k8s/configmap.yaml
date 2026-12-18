@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: guestbook
+  namespace: guestbook
+data:
+  APP_NAME: Guestbook on Miabi

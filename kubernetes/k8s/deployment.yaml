@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guestbook
+  namespace: guestbook
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: guestbook }
+  template:
+    metadata:
+      labels: { app: guestbook }
+    spec:
+      initContainers:
+        - name: migrate
+          image: miabi/guestbook:3.4.0
+          args: ["migrate"]
+          envFrom:
+            - secretRef: { name: guestbook }
+      containers:
+        - name: guestbook
+          image: miabi/guestbook:3.4.0
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: { name: guestbook }
+            - secretRef: { name: guestbook }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          resources:
+            limits: { memory: 256Mi, cpu: 300m }
