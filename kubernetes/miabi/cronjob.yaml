@@ -1,0 +1,9 @@
+apiVersion: miabi.io/v1
+kind: CronJob
+metadata:
+  name: k8s-cleanup
+spec:
+  app: k8s-web
+  schedule: "0 3 * * *"
+  command: ["cleanup"]
+  concurrencyPolicy: forbid

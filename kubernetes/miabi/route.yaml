@@ -1,0 +1,8 @@
+apiVersion: miabi.io/v1
+kind: Route
+metadata:
+  name: k8s-web
+spec:
+  hosts: [k8s.demo.miabi.dev]
+  app: k8s-web
+  port: 8080

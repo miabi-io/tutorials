@@ -1,0 +1,9 @@
+apiVersion: miabi.io/v1
+kind: Job
+metadata:
+  name: k8s-migrate
+spec:
+  app: k8s-web
+  command: ["migrate"]
+  runPolicy: beforeRelease
+  timeoutSeconds: 300

@@ -1,0 +1,16 @@
+apiVersion: miabi.io/v1
+kind: Application
+metadata:
+  name: k8s-web
+spec:
+  image: miabi/guestbook
+  tag: "3.4.0"
+  ports:
+    - container: 8080
+  resources:
+    memory: 256Mi
+    cpu: "0.3"
+  env:
+    APP_NAME: Guestbook on Miabi
+    ADMIN_TOKEN: "{{ .secrets.k8s-admin-token }}"
+    DATABASE_URL: "{{ .databases.k8s-db.uri }}"
