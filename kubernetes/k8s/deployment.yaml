@@ -25,8 +25,5 @@ spec:
           envFrom:
             - configMapRef: { name: guestbook }
             - secretRef: { name: guestbook }
-          readinessProbe:
-            httpGet: { path: /healthz, port: 8080 }
-            periodSeconds: 10
           resources:
             limits: { memory: 256Mi, cpu: 300m }
