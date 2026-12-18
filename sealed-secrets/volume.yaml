@@ -1,0 +1,7 @@
+# Where the guestbook keeps its SQLite database.
+apiVersion: miabi.io/v1
+kind: Volume
+metadata:
+  name: seal-data
+spec:
+  size: 1Gi

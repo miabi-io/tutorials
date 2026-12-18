@@ -12,6 +12,8 @@ spec:
   ports:
     - container: 8080
       externalAccess: true
+  mounts:
+    - volume: seal-data
+      path: /data
   env:
-    DB_PATH: /tmp/guestbook.db         # the demo runs containers as non-root: keep SQLite somewhere writable
     ADMIN_TOKEN: "{{ .secrets.seal-admin-token }}"
