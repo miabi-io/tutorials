@@ -8,4 +8,4 @@ runner, then deploys it. The page shows the branch, commit and release Miabi set
 miabi apps create git-web --git-repo https://github.com/miabi-io/tutorials.git --path deploy-from-git
 ```
 
-It listens on `MIABI_PORT` (8080 by default). Docs: [Deploy from Git](https://docs.miabi.io/docs/applications/deploy-from-git).
+It listens on `MIABI_PORT` (8080 by default). Docs: [Deploy from Git](https://docs.miabi.io/applications/deploy-from-git).

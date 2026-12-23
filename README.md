@@ -5,7 +5,7 @@ Every value in this repository is a throwaway demo value.
 
 | Folder | Video | Docs |
 |---|---|---|
-| [`sealed-secrets`](sealed-secrets) | Sealed secrets: commit your secrets to Git | [Sealed secrets](https://docs.miabi.io/docs/secrets/sealed-secrets) |
-| [`gitops`](gitops) | GitOps: your workspace as code | [GitOps](https://docs.miabi.io/docs/cicd/gitops) |
-| [`kubernetes`](kubernetes) | From Kubernetes to Miabi | [Migrating from Kubernetes](https://docs.miabi.io/docs/getting-started/migrating-from-kubernetes) |
-| [`deploy-from-git`](deploy-from-git) | Deploy from Git: no Dockerfile, no CI | [Deploy from Git](https://docs.miabi.io/docs/applications/deploy-from-git) |
+| [`sealed-secrets`](sealed-secrets) | Sealed secrets: commit your secrets to Git | [Sealed secrets](https://docs.miabi.io/secrets/sealed-secrets) |
+| [`gitops`](gitops) | GitOps: your workspace as code | [GitOps](https://docs.miabi.io/cicd/gitops) |
+| [`kubernetes`](kubernetes) | From Kubernetes to Miabi | [Migrating from Kubernetes](https://docs.miabi.io/getting-started/migrating-from-kubernetes) |
+| [`deploy-from-git`](deploy-from-git) | Deploy from Git: no Dockerfile, no CI | [Deploy from Git](https://docs.miabi.io/applications/deploy-from-git) |

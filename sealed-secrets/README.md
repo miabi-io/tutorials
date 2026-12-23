@@ -8,4 +8,4 @@ The guestbook, deployed with GitOps, with its admin token kept in Git as a Seale
   **Sealed secrets only** refuses, and is sealed on camera with
   `miabi secrets seal -f secrets.yaml --in-place --public-key-file .miabi/sealing.pub`.
 
-See [Sealed secrets](https://docs.miabi.io/docs/secrets/sealed-secrets).
+See [Sealed secrets](https://docs.miabi.io/secrets/sealed-secrets).
