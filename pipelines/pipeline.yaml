@@ -32,7 +32,9 @@ steps:
     image: aquasec/trivy:0.67.2
     continue-on-error: true
     run: |
-      export TRIVY_USERNAME="$MIABI_REGISTRY_USER" TRIVY_PASSWORD="$MIABI_REGISTRY_TOKEN"
-      trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$MIABI_IMAGE_DIGEST"
+      export TRIVY_USERNAME="$MIABI_REGISTRY_USER"
+      export TRIVY_PASSWORD="$MIABI_REGISTRY_TOKEN"
+      trivy image --quiet --exit-code 1 --ignore-unfixed \
+        --severity HIGH,CRITICAL "$MIABI_IMAGE_DIGEST"
   - name: deploy
     uses: deploy
