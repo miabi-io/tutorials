@@ -1,0 +1,38 @@
+apiVersion: miabi.io/v1
+kind: Pipeline
+metadata:
+  name: pipe-web
+on:
+  manual: true
+steps:
+  - name: test
+    image: golang:1.27-alpine
+    env:
+      CGO_ENABLED: "0"
+    run: |
+      cd pipelines
+      go vet ./...
+      go test -v ./... > test.log || { cat test.log; exit 1; }
+      cat test.log
+      echo "TESTS=$(grep -c '^--- PASS' test.log)" >> "$MIABI_ENV"
+  - name: sign
+    image: alpine/openssl:3.5.4
+    env:
+      SIGNING_KEY: ${{ secrets.pipe-signing-key }}
+    run: |
+      echo "Signing $MIABI_VERSION with $SIGNING_KEY ($TESTS tests passed)"
+      sh pipelines/sign.sh > pipelines/build.json
+  - name: build
+    uses: build
+    context: pipelines
+    dockerfile: pipelines/Dockerfile
+    build-args:
+      RUNTIME: alpine:3.20.0
+  - name: scan
+    image: aquasec/trivy:0.67.2
+    continue-on-error: true
+    run: |
+      export TRIVY_USERNAME="$MIABI_REGISTRY_USER" TRIVY_PASSWORD="$MIABI_REGISTRY_TOKEN"
+      trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$MIABI_IMAGE_DIGEST"
+  - name: deploy
+    uses: deploy

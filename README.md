@@ -9,3 +9,4 @@ Every value in this repository is a throwaway demo value.
 | [`gitops`](gitops) | GitOps: your workspace as code | [GitOps](https://docs.miabi.io/cicd/gitops) |
 | [`kubernetes`](kubernetes) | From Kubernetes to Miabi | [Migrating from Kubernetes](https://docs.miabi.io/getting-started/migrating-from-kubernetes) |
 | [`deploy-from-git`](deploy-from-git) | Deploy from Git: no Dockerfile, no CI | [Deploy from Git](https://docs.miabi.io/applications/deploy-from-git) |
+| [`pipelines`](pipelines) | Miabi CI/CD Pipelines: secrets, scans and nightly builds | [Pipelines](https://docs.miabi.io/cicd/pipelines) |

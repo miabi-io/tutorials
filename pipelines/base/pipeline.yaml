@@ -1,0 +1,11 @@
+apiVersion: miabi.io/v1
+kind: Pipeline
+metadata:
+  name: pipe-base
+on:
+  manual: true
+steps:
+  - name: build
+    uses: build
+    context: pipelines/base
+    dockerfile: pipelines/base/Dockerfile
