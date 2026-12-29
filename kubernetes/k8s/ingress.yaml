@@ -8,10 +8,10 @@ metadata:
 spec:
   ingressClassName: nginx
   tls:
-    - hosts: [k8s.demo.miabi.dev]
+    - hosts: [k8s.demo.miabi.io]
       secretName: guestbook-tls
   rules:
-    - host: k8s.demo.miabi.dev
+    - host: k8s.demo.miabi.io
       http:
         paths:
           - path: /
