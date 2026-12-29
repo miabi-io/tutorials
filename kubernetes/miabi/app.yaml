@@ -7,11 +7,11 @@ spec:
   tag: "3.4.0"
   deployment:
     replicas: 3
+    runtime: service
   ports:
     - container: 8080
   healthcheck:
-    type: http
-    path: /healthz
+    type: image
   resources:
     memory: 256Mi
     cpu: "0.3"
