@@ -1,0 +1,5 @@
+# Your own copies with real hostnames and CA certificates
+local/
+.DS_Store
+# Left by the sed command in README.md
+*.bak
